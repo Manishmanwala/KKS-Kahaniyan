@@ -1,4 +1,4 @@
-// 04-home-page/logic.js - चौथा फ़ोल्डर: बेसिक लेआउट रेंडर और एरर बटन से 05-error-alert कॉल
+ko// 04-home-page/logic.js - चौथा फ़ोल्डर: बेसिक लेआउट रेंडर और एरर बटन से 05-error-alert कॉल
 
 export const NEXT_ERROR_FOLDER = "./05-error-alert";
 
@@ -31,8 +31,6 @@ export function init(context = {}) {
   }
 
   const root = context.root || document.getElementById("app-root");
-  renderHomePageLayout(root);
-}
 renderHomePageLayout(container, handlers = {}) {
   if (!container) return;
 
