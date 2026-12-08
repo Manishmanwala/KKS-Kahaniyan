@@ -1,16 +1,22 @@
-ko// 04-home-page/logic.js - चौथा फ़ोल्डर: बेसिक लेआउट रेंडर और एरर बटन से 05-error-alert कॉल
+// 04-home-page/logic.js - चौथा फ़ोल्डर: बेसिक लेआउट रेंडर और एरर बटन से 05-error-alert कॉल
 
 export const NEXT_ERROR_FOLDER = "./05-error-alert";
 
 export async function callFifthErrorFolder(errorPayload = {}) {
   const targetFolder = NEXT_ERROR_FOLDER;
+
   if (typeof window !== "undefined") {
     window.dispatchEvent(
       new CustomEvent("kks:call-folder", {
-        detail: { folder: targetFolder, source: "04-home-page", payload: errorPayload }
+        detail: {
+          folder: targetFolder,
+          source: "04-home-page",
+          payload: errorPayload
+        }
       })
     );
   }
+
   try {
     return await import(`${targetFolder}/logic.js`);
   } catch (_) {
@@ -18,7 +24,6 @@ export async function callFifthErrorFolder(errorPayload = {}) {
   }
 }
 
-export function
 export function init(context = {}) {
   const cssId = "kks-home-layout-css";
 
@@ -31,7 +36,10 @@ export function init(context = {}) {
   }
 
   const root = context.root || document.getElementById("app-root");
-renderHomePageLayout(container, handlers = {}) {
+  renderHomePageLayout(root);
+}
+
+export function renderHomePageLayout(container, handlers = {}) {
   if (!container) return;
 
   container.innerHTML = `
@@ -42,6 +50,7 @@ renderHomePageLayout(container, handlers = {}) {
             <span class="kks-red-box">KKS</span>
             <span class="kks-brand-text">कहानियाँ</span>
           </div>
+
           <div class="kks-top-icons">
             <button type="button" class="kks-top-btn" id="kks-btn-search" aria-label="सर्च">🔍</button>
             <button type="button" class="kks-top-btn" id="kks-btn-bell" aria-label="बेल">🔔</button>
@@ -81,11 +90,12 @@ renderHomePageLayout(container, handlers = {}) {
   }
 
   if (typeof handlers.onSearch === "function") {
-    const sBtn = container.querySelector("#kks-btn-search");
-    if (sBtn) sBtn.onclick = handlers.onSearch;
+    const searchBtn = container.querySelector("#kks-btn-search");
+    if (searchBtn) searchBtn.onclick = handlers.onSearch;
   }
+
   if (typeof handlers.onBell === "function") {
-    const bBtn = container.querySelector("#kks-btn-bell");
-    if (bBtn) bBtn.onclick = handlers.onBell;
+    const bellBtn = container.querySelector("#kks-btn-bell");
+    if (bellBtn) bellBtn.onclick = handlers.onBell;
   }
 }
