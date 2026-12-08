@@ -18,7 +18,22 @@ export async function callFifthErrorFolder(errorPayload = {}) {
   }
 }
 
-export function renderHomePageLayout(container, handlers = {}) {
+export function
+export function init(context = {}) {
+  const cssId = "kks-home-layout-css";
+
+  if (!document.getElementById(cssId)) {
+    const css = document.createElement("link");
+    css.id = cssId;
+    css.rel = "stylesheet";
+    css.href = "./04-home-page/layout.css";
+    document.head.appendChild(css);
+  }
+
+  const root = context.root || document.getElementById("app-root");
+  renderHomePageLayout(root);
+}
+renderHomePageLayout(container, handlers = {}) {
   if (!container) return;
 
   container.innerHTML = `
