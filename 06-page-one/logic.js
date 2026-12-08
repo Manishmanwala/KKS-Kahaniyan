@@ -1,54 +1,31 @@
-/* page-one/layout.css - पहला पेज: लेआउट और रंग-रोगन */
+export function renderPageOne(container) {
+  if (!container) return;
 
-.kks-page-one-wrap {
-  max-width: 860px;
-  margin: 0 auto;
-  padding: 16px;
-  font-family: system-ui, -apple-system, sans-serif;
-  color: #f4f4f5;
+  container.innerHTML = `
+    <article class="kks-story-sheet">
+      <span class="kks-story-badge">नई कहानी</span>
+      <h1 class="kks-story-heading">यहाँ कहानी का शीर्षक</h1>
+      <div class="kks-story-meta">KKS कहानियाँ</div>
+
+      <div class="kks-story-reader">
+        <p>यहाँ कहानी का असली कंटेंट आएगा।</p>
+      </div>
+    </article>
+  `;
 }
 
-.kks-story-sheet {
-  background: #18181b;
-  border: 1px solid #27272a;
-  border-radius: 14px;
-  padding: 18px;
-}
+export function init(context = {}) {
+  if (!document.querySelector('link[href="./06-page-one/layout.css"]')) {
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "./06-page-one/layout.css";
+    document.head.appendChild(css);
+  }
 
-.kks-story-badge {
-  display: inline-block;
-  background: rgba(220, 38, 38, 0.2);
-  color: #fca5a5;
-  border: 1px solid rgba(248, 113, 113, 0.4);
-  border-radius: 999px;
-  padding: 3px 10px;
-  font-size: 12px;
-  font-weight: 700;
-  margin-bottom: 10px;
-}
+  const feed =
+    document.getElementById("kks-home-feed") ||
+    context.root ||
+    document.getElementById("app-root");
 
-.kks-story-heading {
-  font-size: 22px;
-  font-weight: 800;
-  color: #ffffff;
-  margin-bottom: 10px;
-  line-height: 1.35;
-}
-
-.kks-story-meta {
-  font-size: 12px;
-  color: #a1a1aa;
-  margin-bottom: 14px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid #27272a;
-}
-
-.kks-story-reader {
-  font-size: 16px;
-  line-height: 1.85;
-  color: #e4e4e7;
-}
-
-.kks-story-reader p {
-  margin-bottom: 14px;
+  renderPageOne(feed);
 }
